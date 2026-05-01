@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{% static 'css/output.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+
+</head>
+<body  class="bg-[#00246b] font-['Poppins',serif] font-normal">
+<nav class="w-full sm:h-[70px] h-[40px] flex justify-center items-center bg-[#cadcfc] shadow-[0_10px_10px_#00000080]" >
+    <div class="w-[80%]  flex justify-between items-center ">
+    <h1 class="text-1xl sm:text-3xl">{{ request.user.username|upper}} To-Do list</h1>
+<a href="{% url 'logout' %}" class="sm:w-[80px] sm:h-[45px] sm:text-[20px] w-[70px] text-[15px] text-[#cadcfc] flex justify-center items-center font-[500] bg-[#00246b] rounded-[5px] no-underline">Logout</a>
+</div>
+</nav>
+
+    {% block content %}
+
+<div class="flex justify-center items-center flex-col lg:flex-row  pt-6 gap-2">
+    <div class="w-[90%] lg:w-[40%] lg:h-[400px] h-[350px] flex justify-center items-center bg-[#cadcfc] rounded-[10px]">
+        <form action="{% url 'base' %}" method="POST" class="w-[60%] flex justify-center flex-col text-center gap-3">
+       
+         <h2 class="text-center font-bold text-2xl">Create Task</h2>
+        {% csrf_token %}
+        {{form}}
+    <div class="flex justify-center">
+     <button type="submit" class="w-[80px] h-[35px] font-bold bg-[#00246b] rounded-[5px] text-[#cadcfc]">create</button>
+       </div>
+    </form>
+    </div>
+<div class="w-[90%] h-[400px] lg:w-[55%] bg-[#cadcfc] rounded-[10px] pt-2 overflow-scroll pl-[10px]">
+    <table class="border-collapse w-[100%]">
+           <tr>
+            <th class="text-left align-middle p-[10px]">Title</th>
+         <th  class="text-left align-middle p-[10px]">Priority</th>
+        <th  class="text-left align-middle p-[10px]">Complete</th>
+        <th  class="text-left align-middle p-[10px]">Delete</th>
+        <th  class="text-left align-middle p-[10px]">Edit</th>
+        </tr>
+    
+{% for task in tasks %}
+
+     
+          <tr>
+            <td class="font-semibold ">{{task.title}}</td>
+            <td class="font-semibold ">{{task.priority}}</td>
+            <td class="font-semibold "><a class="w-[100px] h-[35px] flex justify-center items-center font-bold bg-[#00246b] rounded-[5px] text-[#fff] no-underline" href="" id="comp" onclick="comp(event)"> Incomplete</a></td>
+            <td class="font-semibold "><a class="w-[100px] h-[35px] flex justify-center items-center font-bold bg-[#00246b] rounded-[5px] text-[#fff] no-underline" href="{% url 'delete' task.id %}">delete</a></td>
+           <td class="font-semibold "> <a class="w-[100px] h-[35px] flex justify-center items-center font-bold bg-[#00246b] rounded-[5px] text-[#fff] no-underline" href="{% url 'update_task' task.id %}">Edit</a></td>
+        </tr>
+    
+
+{% endfor %}
+
+    </table>
+
+ </div>
+</div>
+
+    {% endblock %}
+    <script src="{% static 'js/index.js' %}"></script>
+
+</body>
+</html>
